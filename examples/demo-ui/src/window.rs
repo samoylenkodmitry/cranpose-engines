@@ -422,16 +422,18 @@ fn look(
     match (event.kind, last.get()) {
         (PointerEventKind::Down, None) if !event.is_consumed() => {
             let _ = focus.request_focus();
-            last.set(Some((event.id, event.position)));
+            last.set(Some((event.id.0, event.position)));
         }
-        (PointerEventKind::Move, Some((id, previous))) if id == event.id => {
+        (PointerEventKind::Move, Some((id, previous)))
+            if id == event.id.0 && !event.is_consumed() =>
+        {
             states
                 .controls
                 .update(|c| c.look(event.position.x - previous.x, event.position.y - previous.y));
             last.set(Some((id, event.position)));
             event.consume();
         }
-        (PointerEventKind::Up | PointerEventKind::Cancel, Some((id, _))) if id == event.id => {
+        (PointerEventKind::Up | PointerEventKind::Cancel, Some((id, _))) if id == event.id.0 => {
             last.set(None)
         }
         _ => {}
@@ -440,7 +442,7 @@ fn look(
 
 fn walk_key(controls: MutableState<Controls>, event: &KeyEvent) -> bool {
     let mut walk = controls.value().walk;
-    let handled = walk.key(event.key_code, event.event_type == KeyEventType::KeyDown);
+    let handled = walk.key(event.key(), event.type_() == KeyEventType::KeyDown);
     if handled {
         controls.update(|c| c.walk = walk);
     }

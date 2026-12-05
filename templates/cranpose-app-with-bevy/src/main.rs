@@ -21,14 +21,11 @@ fn Root() {
     let speed = rememberMutableStateOf(|| 0.25f32);
     let turns = speed.value();
     if let Some(bevy) = bevy.clone() {
-        LaunchedEffect(turns, move |_| {
+        LaunchedEffect(turns, move |_| async move {
             bevy.send(move |world| world.resource_mut::<scene::Spin>().turns_per_second = turns);
         });
     }
-    let theme = LiquidThemeSpec {
-        scheme: SchemeMode::Dark,
-        ..LiquidThemeSpec::default()
-    };
+    let theme = LiquidThemeSpec::system(SchemeMode::Dark);
     LiquidTheme(theme, move || {
         let bevy = bevy.clone();
         Row(
