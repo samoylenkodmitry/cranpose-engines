@@ -169,7 +169,9 @@ fn a_press_on_a_screen_in_bevys_view_clicks_it_and_keeps_its_drag() {
                                 .await_pointer_event_scope(|events| async move {
                                     loop {
                                         let event = events.await_pointer_event().await;
-                                        if event.kind == PointerEventKind::Move {
+                                        if event.kind == PointerEventKind::Move
+                                            && !event.is_consumed()
+                                        {
                                             seen.set(seen.get() + 1);
                                         }
                                     }

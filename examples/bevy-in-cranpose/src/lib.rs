@@ -61,7 +61,7 @@ pub fn Root(touch: bool) {
     }
     let controls = states.controls.value();
     if let Some(bevy) = bevy.clone() {
-        LaunchedEffect(controls, move |_| {
+        LaunchedEffect(controls, move |_| async move {
             bevy.send(move |world| world.resource_mut::<SceneControls>().0 = controls);
         });
     }

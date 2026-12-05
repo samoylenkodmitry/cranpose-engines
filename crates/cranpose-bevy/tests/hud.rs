@@ -67,7 +67,7 @@ fn keys_type_into_a_focused_hud_field_and_the_game_learns_the_hud_took_them() {
                     .focus_requester(&focus),
                 TextStyle::default(),
             );
-            LaunchedEffect((), move |_| {
+            LaunchedEffect((), move |_| async move {
                 let _ = focus.request_focus();
             });
             if let Ok(mut typed) = sink.lock() {

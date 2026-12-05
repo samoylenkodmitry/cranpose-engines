@@ -58,10 +58,10 @@ pub fn TouchStick(modifier: Modifier, controls: MutableState<Controls>) {
 
 // Follows the finger that pressed the stick until it lifts.
 fn track(finger: &Cell<Option<u64>>, event: &PointerEvent, controls: MutableState<Controls>) {
-    let mine = finger.get() == Some(event.id);
+    let mine = finger.get() == Some(event.id.0);
     let stick = match event.kind {
         PointerEventKind::Down if finger.get().is_none() => {
-            finger.set(Some(event.id));
+            finger.set(Some(event.id.0));
             push(event.position)
         }
         PointerEventKind::Move if mine => push(event.position),

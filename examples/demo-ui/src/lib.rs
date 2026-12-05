@@ -47,13 +47,13 @@ impl Walk {
         self.run || self.stick[0].hypot(self.stick[1]) >= RUN_PUSH
     }
 
-    pub fn key(&mut self, key: KeyCode, down: bool) -> bool {
+    pub fn key(&mut self, key: Key, down: bool) -> bool {
         let held = match key {
-            KeyCode::W | KeyCode::ArrowUp => &mut self.forward,
-            KeyCode::S | KeyCode::ArrowDown => &mut self.back,
-            KeyCode::A | KeyCode::ArrowLeft => &mut self.left,
-            KeyCode::D | KeyCode::ArrowRight => &mut self.right,
-            KeyCode::ShiftLeft | KeyCode::ShiftRight => &mut self.run,
+            Key::W | Key::DirectionUp => &mut self.forward,
+            Key::S | Key::DirectionDown => &mut self.back,
+            Key::A | Key::DirectionLeft => &mut self.left,
+            Key::D | Key::DirectionRight => &mut self.right,
+            Key::ShiftLeft | Key::ShiftRight => &mut self.run,
             _ => return false,
         };
         *held = down;
@@ -188,8 +188,5 @@ fn text_style(size: f32, color: Color) -> TextStyle {
 }
 
 fn dark_theme() -> LiquidThemeSpec {
-    LiquidThemeSpec {
-        scheme: SchemeMode::Dark,
-        ..LiquidThemeSpec::default()
-    }
+    LiquidThemeSpec::system(SchemeMode::Dark)
 }

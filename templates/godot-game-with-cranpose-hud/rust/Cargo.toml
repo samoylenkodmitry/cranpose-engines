@@ -8,7 +8,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-cranpose = { version = "0.17.2", default-features = false, features = [
+cranpose = { version = "0.32.0", default-features = false, features = [
     "renderer-wgpu",
     "embedded-default-font",
 ] }

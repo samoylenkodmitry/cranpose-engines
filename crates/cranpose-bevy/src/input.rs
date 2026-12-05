@@ -13,7 +13,7 @@ use bevy::{
 };
 use cranpose::{
     GuestView,
-    prelude::{KeyCode as CranposeKey, KeyEvent, KeyEventType, Modifiers, PointerSource},
+    prelude::{Key as CranposeKey, KeyEvent, KeyEventType, Modifiers, PointerSource},
 };
 
 use crate::{hud::HudView, screen::ScreenViews};

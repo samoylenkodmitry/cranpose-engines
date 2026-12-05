@@ -39,10 +39,7 @@ pub fn Panel(hud: Hud) {
     })
     .with(|state| *state);
     hud.0.get_or_init(|| state);
-    let theme = LiquidThemeSpec {
-        scheme: SchemeMode::Dark,
-        ..LiquidThemeSpec::default()
-    };
+    let theme = LiquidThemeSpec::system(SchemeMode::Dark);
     LiquidTheme(theme, move || {
         Column(
             Modifier::empty()

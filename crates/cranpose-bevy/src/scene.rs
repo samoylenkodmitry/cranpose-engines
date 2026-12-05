@@ -106,7 +106,7 @@ pub fn BevyScene(modifier: Modifier, view: Rc<BevyView>) {
 fn forward(view: &BevyView, density: f32, event: &PointerEvent) {
     let at = Vec2::new(event.position.x, event.position.y) * density;
     let touch = |phase| ViewPointer::Touch {
-        finger: event.id,
+        finger: event.id.0,
         phase,
         at,
     };
